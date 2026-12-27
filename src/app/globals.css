@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
+/*
+ * KHA. design tokens
+ * 1. Raw tokens      (@theme static)  : brand values
+ * 2. Semantic tokens (:root)          : what a color is used for
+ * 3. Layout helpers  (@utility)
+ */
+
+/* 1. Raw tokens */
+@theme static {
+  /* Brand palette */
+  --color-warm-white: #f5f3ee;
+  --color-ink-navy: #171c2a;
+  --color-electric-blue: #526dff; /* large text and decoration only */
+  --color-soft-lime: #d8f36a; /* small accents; never text on light */
+  --color-pure-white: #ffffff;
+  --color-soft-gray: #e8ebf3;
+  --color-muted-gray: #a0a7b8; /* secondary text on dark only */
+  --color-dark-surface: #252c40;
+
+  /* Accessible variants (light backgrounds) */
+  --color-accessible-blue: #3d55e0; /* buttons and links */
+  --color-secondary-text: #5a6275;
+
+  /* Type scale: fluid from mobile to desktop */
+  --text-hero: clamp(2.5rem, 1.5rem + 5vw, 4.75rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 700;
+
+  --text-section: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.015em;
+  --text-section--font-weight: 700;
+
+  --text-card: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-card--line-height: 1.3;
+  --text-card--font-weight: 600;
+
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.65;
+
+  --text-caption: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  --text-caption--line-height: 1.5;
+
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.25rem;
+  --text-nav--font-weight: 500;
+
+  /* Radius */
+  --radius-button: 0.75rem; /* 12px */
+  --radius-card: 1.25rem; /* 20px */
+
+  /* Layout */
+  --container-content: 77.5rem; /* 1240px */
+  --breakpoint-wide: 90rem; /* 1440px */
+}
+
+/* 2. Semantic tokens: light is the default */
+:root,
+.surface-light {
+  --background: var(--color-warm-white);
+  --foreground: var(--color-ink-navy);
+  --muted-foreground: var(--color-secondary-text);
+  --link: var(--color-accessible-blue);
+  --link-hover: var(--color-ink-navy);
+  --focus: var(--color-accessible-blue);
+  --border: var(--color-soft-gray);
+}
+
+.surface-dark {
+  --background: var(--color-ink-navy);
+  --foreground: var(--color-warm-white);
+  --muted-foreground: var(--color-muted-gray);
+  --link: var(--color-warm-white);
+  --link-hover: var(--color-soft-lime);
+  --focus: var(--color-soft-lime);
+  --border: var(--color-dark-surface);
+}
+
+.surface-light,
+.surface-dark {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Page gutter: 20px mobile, 32px tablet, 64px desktop, 80px large */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --gutter: 1.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (width >= 48rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 2rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (width >= 64rem) {
+  :root {
+    --gutter: 4rem;
+  }
+}
+
+@media (width >= 90rem) {
+  :root {
+    --gutter: 5rem;
+  }
+}
+
+/* Tokens that point to other variables need "inline" */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-focus: var(--focus);
+  --color-border: var(--border);
+
+  /* Fonts are loaded in layout.tsx */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --spacing-gutter: var(--gutter);
+  /* Vertical space between sections (desktop: about 112-144px) */
+  --spacing-section: clamp(4.5rem, 2rem + 8vw, 9rem);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* 3. Centered content column, max 1240px plus gutters */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
