@@ -67,6 +67,8 @@
   --link-hover: var(--color-ink-navy);
   --focus: var(--color-accessible-blue);
   --border: var(--color-soft-gray);
+  --button-hover: var(--color-ink-navy);
+  --button-hover-foreground: var(--color-pure-white);
 }
 
 .surface-dark {
@@ -77,12 +79,8 @@
   --link-hover: var(--color-soft-lime);
   --focus: var(--color-soft-lime);
   --border: var(--color-dark-surface);
-}
-
-.surface-light,
-.surface-dark {
-  background-color: var(--background);
-  color: var(--foreground);
+  --button-hover: var(--color-soft-lime);
+  --button-hover-foreground: var(--color-ink-navy);
 }
 
 /* Page gutter: 20px mobile, 32px tablet, 64px desktop, 80px large */
@@ -118,6 +116,8 @@
   --color-link-hover: var(--link-hover);
   --color-focus: var(--focus);
   --color-border: var(--border);
+  --color-button-hover: var(--button-hover);
+  --color-button-hover-foreground: var(--button-hover-foreground);
 
   /* Fonts are loaded in layout.tsx */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -125,11 +125,19 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --spacing-gutter: var(--gutter);
-  /* Vertical space between sections (desktop: about 112-144px) */
-  --spacing-section: clamp(4.5rem, 2rem + 8vw, 9rem);
+  /* Padding above and below a section. Two sections add up to
+     about 134-144px on desktop. */
+  --spacing-section: clamp(3rem, 1rem + 5vw, 4.5rem);
 }
 
 @layer base {
+  /* In the base layer so that utilities such as bg-* can override it */
+  .surface-light,
+  .surface-dark {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
