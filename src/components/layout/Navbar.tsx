@@ -5,7 +5,8 @@ import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { Button } from "@/components/ui/Button";
-import { contactCta, mainNav, tagline } from "@/content/navigation";
+import { contactCta, mainNav } from "@/content/navigation";
+import { profile } from "@/content/profile";
 
 export function Navbar() {
   return (
@@ -31,7 +32,7 @@ export function Navbar() {
             style={{ animationDelay: "300ms" }}
           >
             <p className="mb-2 font-heading text-card text-soft-lime">
-              {tagline}
+              {profile.tagline}
             </p>
             <Button href={contactCta.href} className="w-full">
               {contactCta.label}
