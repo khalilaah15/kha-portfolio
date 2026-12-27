@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-button border px-6 py-3 text-center text-nav transition motion-reduce:transition-none motion-safe:active:scale-[0.98]";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-button border px-6 py-3 text-center text-nav transition motion-reduce:transition-none motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100";
 
 const variants = {
   primary:
     "border-transparent bg-accessible-blue text-pure-white hover:bg-button-hover hover:text-button-hover-foreground",
-  secondary: "border-foreground/30 text-foreground hover:border-foreground",
+  secondary:
+    "border-foreground/30 text-foreground hover:border-foreground disabled:border-dashed disabled:text-muted-foreground disabled:hover:border-foreground/30",
 };
 
 type CommonProps = {
@@ -24,6 +25,7 @@ type LinkButtonProps = CommonProps & {
   external?: boolean;
   download?: boolean | string;
   type?: never;
+  disabled?: never;
 };
 
 /** Without `href`, it is a native button (for example inside a form). */
@@ -32,6 +34,7 @@ type NativeButtonProps = CommonProps & {
   external?: never;
   download?: never;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 };
 
 export type ButtonProps = LinkButtonProps | NativeButtonProps;
@@ -45,6 +48,7 @@ export function Button(props: ButtonProps) {
     return (
       <button
         type={props.type ?? "button"}
+        disabled={props.disabled}
         className={cn(classes, "cursor-pointer")}
         aria-label={label}
       >

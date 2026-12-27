@@ -151,6 +151,16 @@
     font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   }
 
+  /* Keep anchor targets clear of the sticky header */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  /* Stop the page scrolling behind an open dialog */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
@@ -163,4 +173,36 @@
   max-width: calc(var(--container-content) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* 4. Motion, only for people who have not asked for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .menu-dialog[open] {
+    animation: menu-fade 250ms ease-out both;
+  }
+
+  /* animation-delay is set on each item to stagger them */
+  .menu-dialog[open] .menu-item {
+    animation-name: menu-rise;
+    animation-duration: 400ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
 }
