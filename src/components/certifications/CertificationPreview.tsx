@@ -10,7 +10,7 @@ export function CertificationPreview({ items }: { items: Certification[] }) {
         <li key={id}>
           <Link
             href="/certifications"
-            className="surface-light flex h-full items-center gap-3 rounded-2xl border border-ink-navy/10 bg-pure-white p-3 transition-shadow hover:shadow-lg hover:shadow-ink-navy/10 motion-reduce:transition-none sm:flex-col sm:items-stretch"
+            className="surface-light flex h-full items-center gap-3 rounded-2xl border border-ink-navy/10 bg-pure-white p-3 transition-shadow motion-duration-standard motion-ease-standard hover:shadow-lg hover:shadow-ink-navy/10 motion-reduce:transition-none sm:flex-col sm:items-stretch"
           >
             <span className="relative block aspect-[1.55/1] w-24 shrink-0 overflow-hidden rounded-lg bg-soft-gray sm:w-full">
               {/* The title next to it already names the certificate */}

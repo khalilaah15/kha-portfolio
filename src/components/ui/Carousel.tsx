@@ -15,7 +15,7 @@ import {
 const DRAG_THRESHOLD = 6;
 
 const arrowButton =
-  "inline-flex size-11 cursor-pointer items-center justify-center rounded-button border border-foreground/30 transition-colors hover:border-foreground aria-disabled:cursor-default aria-disabled:border-foreground/15 aria-disabled:text-foreground/30 motion-reduce:transition-none";
+  "inline-flex size-11 cursor-pointer items-center justify-center rounded-button border border-foreground/30 transition-colors motion-duration-fast motion-ease-standard hover:border-foreground aria-disabled:cursor-default aria-disabled:border-foreground/15 aria-disabled:text-foreground/30 motion-reduce:transition-none";
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches

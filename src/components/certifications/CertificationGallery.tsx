@@ -10,7 +10,7 @@ import {
 import type { Certification } from "@/types/content";
 
 const iconButton =
-  "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 text-lg transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none";
+  "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 text-lg transition-colors motion-duration-fast motion-ease-standard hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none";
 
 export function CertificationList({ items }: { items: Certification[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -77,7 +77,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
               type="button"
               onClick={() => openCertificate(item.id)}
               aria-label={`View certificate: ${item.title}`}
-              className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-foreground/10 bg-pure-white text-left shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 motion-reduce:transition-none ${desktopPosition}`}
+              className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-foreground/10 bg-pure-white text-left shadow-sm transition motion-duration-standard motion-ease-standard motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 motion-reduce:transition-none ${desktopPosition}`}
             >
               <span className="relative block aspect-[1.55/1] w-full overflow-hidden bg-soft-gray p-3">
                 <Image
@@ -85,7 +85,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
                   alt={item.images[0].alt}
                   fill
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-contain p-2 transition-transform duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"
+                  className="object-contain p-2 transition-transform motion-duration-emphasis motion-ease-enter motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"
                 />
                 <span className="absolute bottom-3 right-3 rounded-full bg-pure-white/95 px-3 py-1 font-mono text-[10px] text-ink-navy shadow-sm">
                   View certificate ↗
@@ -209,7 +209,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
                   href={activeImage.src}
                   target="_blank"
                   rel="noreferrer"
-                  className="ml-1 inline-flex min-h-10 items-center rounded-button bg-soft-lime px-4 text-xs font-semibold text-ink-navy transition-colors hover:bg-pure-white"
+                  className="ml-1 inline-flex min-h-10 items-center rounded-button bg-soft-lime px-4 text-xs font-semibold text-ink-navy transition-colors motion-duration-fast motion-ease-standard hover:bg-pure-white"
                 >
                   Open original ↗
                 </a>

@@ -66,6 +66,17 @@
   --breakpoint-wide: 90rem; /* 1440px */
 }
 
+/* Motion tokens: one shared timing system for the whole interface. */
+:root {
+  --motion-duration-fast: 160ms;
+  --motion-duration-standard: 240ms;
+  --motion-duration-emphasis: 420ms;
+  --motion-duration-slow: 560ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
 /* 2. Semantic tokens: light is the default */
 :root,
 .surface-light {
@@ -176,7 +187,37 @@
   }
 }
 
-/* 3. Centered content column, max 1240px plus gutters */
+/* 3. Reusable motion utilities. Components choose properties; these tokens
+   keep timing and easing consistent across the interface. */
+@utility motion-duration-fast {
+  transition-duration: var(--motion-duration-fast);
+}
+
+@utility motion-duration-standard {
+  transition-duration: var(--motion-duration-standard);
+}
+
+@utility motion-duration-emphasis {
+  transition-duration: var(--motion-duration-emphasis);
+}
+
+@utility motion-duration-slow {
+  transition-duration: var(--motion-duration-slow);
+}
+
+@utility motion-ease-standard {
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+@utility motion-ease-enter {
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+@utility motion-ease-exit {
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+/* 4. Centered content column, max 1240px plus gutters */
 @utility container-page {
   width: 100%;
   max-width: calc(var(--container-content) + 2 * var(--gutter));
@@ -184,21 +225,34 @@
   padding-inline: var(--gutter);
 }
 
-/* 4. Motion, only for people who have not asked for less of it */
+/* 5. Motion, only for people who have not asked for less of it */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-standard: 0ms;
+    --motion-duration-emphasis: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
   .menu-dialog[open] {
-    animation: menu-fade 250ms ease-out both;
+    animation: menu-fade var(--motion-duration-standard) var(--motion-ease-enter) both;
   }
 
   /* animation-delay is set on each item to stagger them */
   .menu-dialog[open] .menu-item {
     animation-name: menu-rise;
-    animation-duration: 400ms;
-    animation-timing-function: ease-out;
+    animation-duration: var(--motion-duration-emphasis);
+    animation-timing-function: var(--motion-ease-enter);
     animation-fill-mode: both;
   }
 }

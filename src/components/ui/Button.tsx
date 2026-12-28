@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-button border px-6 py-3 text-center text-nav transition motion-reduce:transition-none motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-button border px-6 py-3 text-center text-nav transition motion-duration-standard motion-ease-standard motion-reduce:transition-none motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100";
 
 const variants = {
   primary:

@@ -25,14 +25,14 @@ export function AwardCard({
       aria-label={`${achievement}: ${name}. View all awards`}
       className="group block h-full rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
     >
-      <article className="surface-light flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-ink-navy/10 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+      <article className="surface-light flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition motion-duration-standard motion-ease-standard group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-ink-navy/10 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         <div className="relative aspect-[16/9] overflow-hidden bg-ink-navy">
           <Image
             src={imageSrc}
             alt={`Decorative award artwork for ${name}; not an official certificate`}
             fill
             sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 85vw"
-            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
+            className="object-cover transition-transform motion-duration-slow motion-ease-enter motion-safe:group-hover:scale-105 motion-reduce:transition-none"
           />
         </div>
 

@@ -21,10 +21,10 @@ export function ProjectCard({
   const { slug, title, description, cardNote, categories, image } = project;
 
   return (
-    <article className="surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition duration-300 hover:shadow-xl hover:shadow-ink-navy/10 motion-safe:hover:-translate-y-1 motion-reduce:transition-none">
+    <article className="surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition motion-duration-standard motion-ease-standard hover:shadow-xl hover:shadow-ink-navy/10 motion-safe:hover:-translate-y-1 motion-reduce:transition-none">
       {/* Every thumbnail uses the same 16:10 frame */}
       <div className="relative aspect-16/10 overflow-hidden">
-        <div className="absolute inset-0 transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none">
+        <div className="absolute inset-0 transition-transform motion-duration-slow motion-ease-enter motion-safe:group-hover:scale-105 motion-reduce:transition-none">
           {image ? (
             <Image
               src={image.src}

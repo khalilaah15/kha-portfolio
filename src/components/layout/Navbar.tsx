@@ -11,7 +11,7 @@ import { profile } from "@/content/profile";
 export function Navbar() {
   return (
     <HeaderShell>
-      <Container className="flex h-20 items-center justify-between gap-4 transition-[height] group-data-compact:h-16 motion-reduce:transition-none">
+      <Container className="flex h-20 items-center justify-between gap-4 transition-[height] motion-duration-standard motion-ease-standard group-data-compact:h-16 motion-reduce:transition-none">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
