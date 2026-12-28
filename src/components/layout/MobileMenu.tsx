@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 const iconButton =
-  "inline-flex size-11 cursor-pointer items-center justify-center rounded-button border border-foreground/30";
+  "inline-flex size-11 cursor-pointer items-center justify-center rounded-button border border-foreground/30 transition-[background-color,border-color,transform] motion-duration-fast motion-ease-standard hover:border-foreground hover:bg-foreground/5 motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none";
 
 type MobileMenuProps = {
   /** Shown at the top of the overlay. */

@@ -10,13 +10,13 @@ const styles = {
   bar: {
     list: "flex items-center gap-0.5 xl:gap-2",
     item: "",
-    link: "relative inline-flex min-h-11 items-center px-2 text-nav transition-colors motion-duration-fast motion-ease-standard motion-reduce:transition-none after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accessible-blue after:transition-transform after:motion-duration-fast after:motion-ease-standard motion-reduce:after:transition-none hover:after:scale-x-100",
+    link: "relative inline-flex min-h-11 items-center px-2 text-nav transition-[color,transform] motion-duration-fast motion-ease-standard after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accessible-blue after:transition-transform after:motion-duration-fast after:motion-ease-standard motion-reduce:transition-none motion-reduce:after:transition-none hover:-translate-y-0.5 hover:after:scale-x-100 focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0",
     active: "font-semibold after:scale-x-100",
   },
   overlay: {
     list: "flex flex-col",
     item: "menu-item border-b border-foreground/15",
-    link: "flex items-center justify-between gap-4 py-3 font-heading text-hero transition-colors motion-duration-fast motion-ease-standard motion-reduce:transition-none hover:text-soft-lime",
+    link: "flex items-center justify-between gap-4 py-3 font-heading text-hero transition-[color,transform] motion-duration-fast motion-ease-standard motion-reduce:transition-none hover:translate-x-1 hover:text-soft-lime focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-lime motion-reduce:hover:translate-x-0",
     active:
       "after:h-1 after:w-10 after:shrink-0 after:bg-soft-lime after:content-['']",
   },

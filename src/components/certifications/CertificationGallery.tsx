@@ -10,7 +10,7 @@ import {
 import type { Certification } from "@/types/content";
 
 const iconButton =
-  "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 text-lg transition-colors motion-duration-fast motion-ease-standard hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none";
+  "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 text-lg transition-[background-color,color,border-color,transform] motion-duration-fast motion-ease-standard hover:border-foreground hover:bg-foreground hover:text-background motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none";
 
 export function CertificationList({ items }: { items: Certification[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);

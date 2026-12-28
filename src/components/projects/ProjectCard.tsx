@@ -21,9 +21,9 @@ export function ProjectCard({
   const { slug, title, description, cardNote, categories, image } = project;
 
   return (
-    <article className="surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition motion-duration-standard motion-ease-standard hover:shadow-xl hover:shadow-ink-navy/10 motion-safe:hover:-translate-y-1 motion-reduce:transition-none">
+    <article className="surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-navy/10 bg-pure-white transition-[transform,border-color,box-shadow] motion-duration-standard motion-ease-standard hover:border-accessible-blue/30 hover:shadow-xl hover:shadow-ink-navy/10 motion-safe:hover:-translate-y-1 focus-within:border-accessible-blue/40 focus-within:shadow-lg focus-within:shadow-ink-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {/* Every thumbnail uses the same 16:10 frame */}
-      <div className="relative aspect-16/10 overflow-hidden">
+      <div className="relative aspect-16/10 overflow-hidden bg-soft-gray">
         <div className="absolute inset-0 transition-transform motion-duration-slow motion-ease-enter motion-safe:group-hover:scale-105 motion-reduce:transition-none">
           {image ? (
             <Image
@@ -40,6 +40,8 @@ export function ProjectCard({
             />
           )}
         </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-navy/25 via-transparent to-transparent opacity-0 transition-opacity motion-duration-standard motion-ease-standard group-hover:opacity-100 motion-reduce:transition-none" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 inline-flex size-10 translate-y-1 items-center justify-center rounded-full bg-pure-white text-ink-navy opacity-0 shadow-lg transition-[opacity,transform] motion-duration-standard motion-ease-enter group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">↗</span>
       </div>
 
       <div className="flex flex-1 flex-col items-start gap-2 p-4 lg:p-4">
