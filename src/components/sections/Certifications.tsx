@@ -1,8 +1,11 @@
-import { CertificationList } from "@/components/certifications/CertificationList";
+import { CertificationPreview } from "@/components/certifications/CertificationPreview";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { certifications } from "@/content/certifications";
+
+// Keeps the data order (latest first), limited to three.
+const preview = certifications.filter((item) => item.onHomepage);
 
 export function Certifications() {
   return (
@@ -18,7 +21,7 @@ export function Certifications() {
           className="lg:col-span-3"
         />
         <div className="lg:col-span-9">
-          <CertificationList items={certifications} />
+          <CertificationPreview items={preview} />
           <div className="mt-5">
             <Button href="/certifications" variant="secondary">
               View All Certifications

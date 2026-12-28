@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useActiveSection } from "@/components/layout/useActiveSection";
 import type { NavItem } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 
@@ -29,14 +30,25 @@ type NavLinksProps = {
 export function NavLinks({ items, variant }: NavLinksProps) {
   const pathname = usePathname();
   const style = styles[variant];
+  // Scroll-spy: only the homepage has these sections.
+  const section = useActiveSection(pathname === "/");
 
   return (
     <ul className={style.list}>
-      {items.map(({ label, href }, index) => {
+      {items.map(({ label, href, section: target }, index) => {
         const isPage = pathname === href;
         // A child route, such as /projects/name, keeps its parent active.
-        const isActive =
-          isPage || (href !== "/" && pathname.startsWith(`${href}/`));
+        const isActive = section
+          ? section === target
+          : isPage || (href !== "/" && pathname.startsWith(`${href}/`));
+        // On the homepage, a section other than the top is a "location".
+        const current = !isActive
+          ? undefined
+          : section && href !== "/"
+            ? "location"
+            : isPage
+              ? "page"
+              : "true";
 
         return (
           <li
@@ -46,7 +58,7 @@ export function NavLinks({ items, variant }: NavLinksProps) {
           >
             <Link
               href={href}
-              aria-current={isPage ? "page" : isActive ? "true" : undefined}
+              aria-current={current}
               className={cn(style.link, isActive && style.active)}
             >
               {label}

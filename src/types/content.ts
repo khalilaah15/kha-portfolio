@@ -48,6 +48,8 @@ export type Certification = {
   issuer: string;
   year: number;
   credentialNumber: string;
+  /** Show this certificate in the homepage preview. */
+  onHomepage?: boolean;
   images: {
     src: string;
     alt: string;

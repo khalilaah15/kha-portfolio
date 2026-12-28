@@ -6,7 +6,8 @@ export function TimelineItem({
   period,
   summary,
   details,
-}: Experience) {
+  headingAs: Heading = "h3",
+}: Experience & { headingAs?: "h2" | "h3" }) {
   return (
     <li className="relative pb-5 pl-6 last:pb-0">
       {/* Dot on the timeline line */}
@@ -17,7 +18,7 @@ export function TimelineItem({
       <p className="font-mono text-caption text-muted-foreground">
         {period}
       </p>
-      <h3 className="mt-0.5 text-card">{role}</h3>
+      <Heading className="mt-0.5 text-card">{role}</Heading>
       <p className="text-small">
         {organization}
       </p>

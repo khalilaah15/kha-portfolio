@@ -8,28 +8,32 @@ import { education } from "@/content/education";
 // The data lists the latest school first; a journey reads oldest first.
 const journey = [...education].reverse();
 
-export function About() {
-  const { title, introduction, approach, interest, image } = about;
+type AboutProps = {
+  /** "h1" when this is the top of the About page. */
+  headingAs?: "h1" | "h2";
+};
+
+export function About({ headingAs = "h2" }: AboutProps) {
+  const SubHeading = headingAs === "h1" ? "h2" : "h3";
+  const SchoolHeading = headingAs === "h1" ? "h3" : "h4";
+  const { title, introduction, interest, image } = about;
 
   return (
     <Section id="about" tone="white" aria-labelledby="about-title">
       <div className="grid gap-6 lg:grid-cols-12">
         {/* On small screens the text comes first, then the photo */}
         <div className="flex flex-col gap-4 lg:order-2 lg:col-span-8">
-          <SectionHeading id="about-title" title={title} />
+          <SectionHeading as={headingAs} id="about-title" title={title} />
           <p className="max-w-[65ch] text-small leading-relaxed">
             {introduction}
-          </p>
-          <p className="max-w-3xl font-heading text-card text-balance">
-            {approach}
           </p>
           <p className="max-w-[65ch] text-small leading-relaxed text-muted-foreground">
             {interest}
           </p>
 
-          <h3 className="mt-2 font-mono text-caption uppercase tracking-wider text-muted-foreground">
+          <SubHeading className="mt-2 font-mono text-caption uppercase tracking-wider text-muted-foreground">
             Education
-          </h3>
+          </SubHeading>
           <ol
             aria-label="Education journey"
             className="grid gap-4 sm:grid-cols-2"
@@ -39,7 +43,9 @@ export function About() {
                 <p className="font-mono text-caption text-muted-foreground">
                   {period}
                 </p>
-                <h4 className="mt-1 text-base font-semibold">{school}</h4>
+                <SchoolHeading className="mt-1 text-base font-semibold">
+                  {school}
+                </SchoolHeading>
                 <p className="text-small">{major}</p>
               </li>
             ))}

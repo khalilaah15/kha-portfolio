@@ -27,6 +27,9 @@ export function CertificationList({ items }: { items: Certification[] }) {
 
     if (active && !dialog.open) dialog.showModal();
     if (!active && dialog.open) dialog.close();
+    // A page button can disappear between certificates. Keep focus inside,
+    // so the arrow keys still work.
+    if (active && !dialog.contains(document.activeElement)) dialog.focus();
   }, [active]);
 
   const openCertificate = (id: string) => {
@@ -74,7 +77,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
               type="button"
               onClick={() => openCertificate(item.id)}
               aria-label={`View certificate: ${item.title}`}
-              className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-foreground/10 bg-pure-white text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 motion-reduce:transform-none motion-reduce:transition-none ${desktopPosition}`}
+              className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-foreground/10 bg-pure-white text-left shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 motion-reduce:transition-none ${desktopPosition}`}
             >
               <span className="relative block aspect-[1.55/1] w-full overflow-hidden bg-soft-gray p-3">
                 <Image
@@ -82,7 +85,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
                   alt={item.images[0].alt}
                   fill
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
+                  className="object-contain p-2 transition-transform duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"
                 />
                 <span className="absolute bottom-3 right-3 rounded-full bg-pure-white/95 px-3 py-1 font-mono text-[10px] text-ink-navy shadow-sm">
                   View certificate ↗
@@ -104,7 +107,7 @@ export function CertificationList({ items }: { items: Certification[] }) {
                 <span className="mt-2 text-sm leading-relaxed text-secondary-text">
                   {item.issuer}
                 </span>
-                <span className="mt-3 break-all font-mono text-[10px] leading-relaxed text-secondary-text/80">
+                <span className="mt-3 break-all font-mono text-[10px] leading-relaxed text-secondary-text">
                   {item.credentialNumber}
                 </span>
                 {item.images.length > 1 && (
@@ -120,11 +123,12 @@ export function CertificationList({ items }: { items: Certification[] }) {
 
       <dialog
         ref={dialogRef}
+        tabIndex={-1}
         aria-label={active ? `Certificate: ${active.title}` : "Certificate viewer"}
         onClose={closeCertificate}
         onCancel={closeCertificate}
         onKeyDown={handleDialogKeyDown}
-        className="m-auto max-h-[92dvh] w-[min(96vw,1100px)] max-w-none overflow-hidden rounded-2xl border border-white/10 bg-ink-navy p-0 text-warm-white shadow-2xl backdrop:bg-ink-navy/85 backdrop:backdrop-blur-sm"
+        className="surface-dark focus:outline-none m-auto max-h-[92dvh] w-[min(96vw,1100px)] max-w-none overflow-hidden rounded-2xl border border-white/10 bg-ink-navy p-0 text-warm-white shadow-2xl backdrop:bg-ink-navy/85 backdrop:backdrop-blur-sm"
       >
         {active && activeImage && (
           <div className="flex max-h-[92dvh] flex-col">
