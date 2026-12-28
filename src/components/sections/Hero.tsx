@@ -53,7 +53,7 @@ function HeroVisual() {
 
 export function Hero() {
   return (
-    <Section id="hero" spacing="compact" aria-labelledby="hero-title">
+    <Section id="hero" spacing="compact" reveal={false} aria-labelledby="hero-title">
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col items-start gap-4 lg:col-span-7">
           <p className="font-heading text-card">{profile.greeting}</p>

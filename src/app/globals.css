@@ -269,3 +269,34 @@
     transform: translateY(1rem);
   }
 }
+
+
+/* Phase 3B: reveal content as it enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal][data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 1.125rem, 0);
+    transition: none;
+  }
+
+  [data-scroll-reveal][data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity var(--motion-duration-emphasis) var(--motion-ease-enter),
+      transform var(--motion-duration-emphasis) var(--motion-ease-enter);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.scroll-progress {
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

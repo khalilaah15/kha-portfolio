@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import {
   Children,
   useEffect,
@@ -212,9 +213,9 @@ export function Carousel({ label, heading, children }: CarouselProps) {
         onDragStart={(event) => event.preventDefault()}
         className="relative -mx-1 mt-5 flex cursor-grab snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 select-none active:cursor-grabbing lg:gap-5"
       >
-        {Children.map(children, (child) => (
-          <li className="shrink-0 basis-[85%] snap-start md:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]">
-            {child}
+        {Children.map(children, (child, index) => (
+          <li key={index} className="shrink-0 basis-[85%] snap-start md:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]">
+            <ScrollReveal delay={index * 70}>{child}</ScrollReveal>
           </li>
         ))}
       </ul>

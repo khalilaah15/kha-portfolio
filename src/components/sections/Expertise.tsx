@@ -1,6 +1,7 @@
 import { SkillGroupBlock } from "@/components/expertise/SkillGroupBlock";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { skillGroups } from "@/content/skills";
 
 export function Expertise() {
@@ -13,8 +14,10 @@ export function Expertise() {
           className="lg:col-span-3"
         />
         <div className="grid gap-x-6 gap-y-5 md:grid-cols-2 lg:col-span-9">
-          {skillGroups.map((group) => (
-            <SkillGroupBlock key={group.title} {...group} />
+          {skillGroups.map((group, index) => (
+            <ScrollReveal key={group.title} delay={index * 70}>
+              <SkillGroupBlock {...group} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

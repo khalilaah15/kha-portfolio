@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/cn";
 
 const tones = {
@@ -17,6 +18,7 @@ type SectionProps = {
   id?: string;
   tone?: keyof typeof tones;
   spacing?: keyof typeof spacings;
+  reveal?: boolean;
   className?: string;
   /** ID of the heading that names this section. */
   "aria-labelledby"?: string;
@@ -27,6 +29,7 @@ export function Section({
   id,
   tone = "light",
   spacing = "default",
+  reveal = true,
   className,
   "aria-labelledby": labelledBy,
   children,
@@ -37,7 +40,7 @@ export function Section({
       aria-labelledby={labelledBy}
       className={cn(tones[tone], spacings[spacing], className)}
     >
-      <Container>{children}</Container>
+      <Container>{reveal ? <ScrollReveal>{children}</ScrollReveal> : children}</Container>
     </section>
   );
 }
