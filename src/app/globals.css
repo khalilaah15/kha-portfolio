@@ -29,17 +29,26 @@
   --text-hero--letter-spacing: -0.02em;
   --text-hero--font-weight: 700;
 
-  --text-section: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  /* For a long headline, such as the homepage hero */
+  --text-display: clamp(2.25rem, 1.75rem + 2.4vw, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-section: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
   --text-section--line-height: 1.15;
   --text-section--letter-spacing: -0.015em;
   --text-section--font-weight: 700;
 
-  --text-card: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-card: clamp(1.25rem, 1.2rem + 0.2vw, 1.375rem);
   --text-card--line-height: 1.3;
   --text-card--font-weight: 600;
 
   --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-body--line-height: 1.65;
+
+  --text-small: 0.9375rem; /* 15px: card and timeline text */
+  --text-small--line-height: 1.6;
 
   --text-caption: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
   --text-caption--line-height: 1.5;
@@ -53,8 +62,19 @@
   --radius-card: 1.25rem; /* 20px */
 
   /* Layout */
-  --container-content: 77.5rem; /* 1240px */
+  --container-content: 73.75rem; /* 1180px */
   --breakpoint-wide: 90rem; /* 1440px */
+}
+
+/* Motion tokens: one shared timing system for the whole interface. */
+:root {
+  --motion-duration-fast: 160ms;
+  --motion-duration-standard: 240ms;
+  --motion-duration-emphasis: 420ms;
+  --motion-duration-slow: 560ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 /* 2. Semantic tokens: light is the default */
@@ -126,8 +146,8 @@
 
   --spacing-gutter: var(--gutter);
   /* Padding above and below a section. Two sections add up to
-     about 134-144px on desktop. */
-  --spacing-section: clamp(3rem, 1rem + 5vw, 4.5rem);
+     about 90-96px on desktop. */
+  --spacing-section: clamp(2.5rem, 1.75rem + 1.6vw, 3rem);
 }
 
 @layer base {
@@ -167,7 +187,37 @@
   }
 }
 
-/* 3. Centered content column, max 1240px plus gutters */
+/* 3. Reusable motion utilities. Components choose properties; these tokens
+   keep timing and easing consistent across the interface. */
+@utility motion-duration-fast {
+  transition-duration: var(--motion-duration-fast);
+}
+
+@utility motion-duration-standard {
+  transition-duration: var(--motion-duration-standard);
+}
+
+@utility motion-duration-emphasis {
+  transition-duration: var(--motion-duration-emphasis);
+}
+
+@utility motion-duration-slow {
+  transition-duration: var(--motion-duration-slow);
+}
+
+@utility motion-ease-standard {
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+@utility motion-ease-enter {
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+@utility motion-ease-exit {
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+/* 4. Centered content column, max 1240px plus gutters */
 @utility container-page {
   width: 100%;
   max-width: calc(var(--container-content) + 2 * var(--gutter));
@@ -175,21 +225,34 @@
   padding-inline: var(--gutter);
 }
 
-/* 4. Motion, only for people who have not asked for less of it */
+/* 5. Motion, only for people who have not asked for less of it */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-standard: 0ms;
+    --motion-duration-emphasis: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
   .menu-dialog[open] {
-    animation: menu-fade 250ms ease-out both;
+    animation: menu-fade var(--motion-duration-standard) var(--motion-ease-enter) both;
   }
 
   /* animation-delay is set on each item to stagger them */
   .menu-dialog[open] .menu-item {
     animation-name: menu-rise;
-    animation-duration: 400ms;
-    animation-timing-function: ease-out;
+    animation-duration: var(--motion-duration-emphasis);
+    animation-timing-function: var(--motion-ease-enter);
     animation-fill-mode: both;
   }
 }
@@ -205,4 +268,135 @@
     opacity: 0;
     transform: translateY(1rem);
   }
+}
+
+
+/* Phase 3B: reveal content as it enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal][data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 1.125rem, 0);
+    transition: none;
+  }
+
+  [data-scroll-reveal][data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity var(--motion-duration-emphasis) var(--motion-ease-enter),
+      transform var(--motion-duration-emphasis) var(--motion-ease-enter);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.scroll-progress {
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Phase 3D refinement: layered hero sculpture, selective ambient accents, and carousel controls. */
+.hero-sculpture {
+  --pointer-x: 0deg;
+  --pointer-y: 0deg;
+  position: absolute;
+  z-index: 0;
+  top: -12%;
+  right: -22%;
+  width: 138%;
+  height: 124%;
+  pointer-events: auto;
+  perspective: 900px;
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.hero-sculpture__stage {
+  position: absolute;
+  inset: 4% 6% 8% 4%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-10deg + var(--pointer-y))) rotateY(calc(16deg + var(--pointer-x)));
+}
+
+.hero-sculpture__orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1.5px solid rgb(82 109 255 / 56%);
+  border-radius: 44% 56% 52% 48%;
+  box-shadow: inset 0 0 18px rgb(82 109 255 / 10%), 0 0 24px rgb(82 109 255 / 12%);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.hero-sculpture__orbit--outer { border-width: 2px; transform: rotateX(68deg) rotateZ(-28deg) translateZ(12px); }
+.hero-sculpture__orbit--inner { inset: 23%; border-color: rgb(216 243 106 / 78%); transform: rotateY(70deg) rotateZ(35deg) translateZ(-18px); }
+.hero-sculpture__core {
+  position: absolute; inset: 29%; overflow: hidden; border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 38% 62% 58% 42%;
+  background: radial-gradient(circle at 28% 22%, rgb(255 255 255 / 95%), transparent 17%), radial-gradient(circle at 70% 76%, rgb(216 243 106 / 85%), transparent 28%), radial-gradient(circle at 35% 35%, #8294ff 0%, #526dff 42%, #273bba 76%, #171c2a 100%);
+  box-shadow: inset -10px -12px 24px rgb(23 28 42 / 42%), inset 8px 8px 18px rgb(255 255 255 / 45%), 0 12px 32px rgb(43 64 180 / 30%);
+  transform: translateZ(34px); backface-visibility: hidden;
+}
+.hero-sculpture__core-highlight { position: absolute; top: 12%; left: 18%; width: 30%; height: 16%; border-radius: 50%; background: rgb(255 255 255 / 76%); filter: blur(5px); transform: rotate(-35deg); }
+.hero-sculpture__satellite { position: absolute; width: 16%; aspect-ratio: 1; border-radius: 50%; backface-visibility: hidden; }
+.hero-sculpture__satellite--blue { top: 13%; right: 12%; background: radial-gradient(circle at 30% 25%, #fff, #91a0ff 18%, #526dff 58%, #2639a8); box-shadow: 0 8px 22px rgb(82 109 255 / 38%); transform: translateZ(48px); }
+.hero-sculpture__satellite--lime { bottom: 15%; left: 9%; width: 11%; background: radial-gradient(circle at 30% 25%, #fff, #eaff9b 18%, #d8f36a 58%, #8ca52d); box-shadow: 0 6px 18px rgb(216 243 106 / 32%); transform: translateZ(24px); }
+.hero-sculpture__shard { position: absolute; width: 13%; height: 23%; border: 1px solid rgb(255 255 255 / 65%); border-radius: 45% 55% 18% 18%; background: linear-gradient(145deg, rgb(255 255 255 / 76%), rgb(82 109 255 / 48%) 45%, rgb(23 28 42 / 28%)); box-shadow: 0 8px 18px rgb(23 28 42 / 12%); backface-visibility: hidden; }
+.hero-sculpture__shard--one { top: 3%; left: 34%; transform: rotate(28deg) translateZ(8px); }
+.hero-sculpture__shard--two { right: 3%; bottom: 27%; height: 17%; transform: rotate(68deg) translateZ(18px); }
+.hero-sculpture[data-active="true"] .hero-sculpture__stage { animation: hero-sculpture-float 8s ease-in-out infinite; }
+.hero-sculpture[data-active="true"] .hero-sculpture__orbit--outer { animation: hero-orbit-turn 18s linear infinite; }
+.hero-sculpture[data-active="true"] .hero-sculpture__orbit--inner { animation: hero-orbit-turn-reverse 14s linear infinite; }
+.hero-sculpture[data-active="true"] .hero-sculpture__satellite--blue { animation: hero-satellite-float 5.5s ease-in-out infinite; }
+@keyframes hero-sculpture-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes hero-orbit-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes hero-orbit-turn-reverse { from { rotate: 360deg; } to { rotate: 0deg; } }
+@keyframes hero-satellite-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+/* These foreground accents intentionally overlap the portrait edges without covering the face. */
+.hero-sculpture__foreground { position: absolute; z-index: 20; inset: 0; pointer-events: none; }
+.hero-sculpture__glass-orb { position: absolute; right: -7%; top: 23%; width: clamp(2.6rem, 6vw, 4.2rem); aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 85%); border-radius: 42% 58% 55% 45%; background: radial-gradient(circle at 28% 22%, rgb(255 255 255 / 95%), rgb(145 160 255 / 72%) 24%, rgb(82 109 255 / 72%) 62%, rgb(23 28 42 / 18%)); box-shadow: inset -7px -8px 16px rgb(23 28 42 / 20%), 0 12px 28px rgb(82 109 255 / 24%); animation: hero-satellite-float 6s ease-in-out infinite; }
+.hero-sculpture__lime-orb { position: absolute; left: -5%; bottom: 17%; width: clamp(1.1rem, 3vw, 1.8rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #eaff9b 20%, #d8f36a 65%, #8ca52d); box-shadow: 0 7px 18px rgb(216 243 106 / 40%); animation: hero-satellite-float 5s ease-in-out infinite reverse; }
+.hero-sculpture__glass-shard { position: absolute; right: 5%; bottom: 6%; width: 1.1rem; height: 2.2rem; border: 1px solid rgb(255 255 255 / 80%); border-radius: 45% 55% 18% 18%; background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(82 109 255 / 58%)); transform: rotate(32deg); box-shadow: 0 7px 18px rgb(23 28 42 / 15%); }
+
+.ambient-sculpture { position: absolute; z-index: 0; pointer-events: none; perspective: 700px; contain: layout paint; }
+.ambient-sculpture__ring, .ambient-sculpture__orb, .ambient-sculpture__shard { position: absolute; display: block; }
+.ambient-sculpture__ring { inset: 16%; border: 1px solid rgb(82 109 255 / 42%); border-radius: 45% 55% 48% 52%; transform-style: preserve-3d; animation: ambient-ring 18s linear infinite; }
+.ambient-sculpture__ring--two { inset: 27%; border-color: rgb(216 243 106 / 68%); transform: rotateX(68deg) rotateZ(40deg); animation: ambient-ring-reverse 14s linear infinite; }
+.ambient-sculpture__orb { border-radius: 42% 58% 55% 45%; box-shadow: inset -7px -8px 16px rgb(23 28 42 / 16%), inset 5px 5px 12px rgb(255 255 255 / 55%), 0 10px 24px rgb(82 109 255 / 18%); }
+.ambient-sculpture__orb--blue { top: 25%; left: 30%; width: 38%; aspect-ratio: 1; background: radial-gradient(circle at 28% 22%, #fff, #91a0ff 20%, #526dff 62%, #273bba); animation: ambient-float 7s ease-in-out infinite; }
+.ambient-sculpture__orb--lime { right: 13%; bottom: 18%; width: 15%; aspect-ratio: 1; background: radial-gradient(circle at 30% 25%, #fff, #eaff9b 20%, #d8f36a 65%, #8ca52d); animation: ambient-float 5.5s ease-in-out infinite reverse; }
+.ambient-sculpture__shard { top: 12%; right: 22%; width: 12%; height: 23%; border: 1px solid rgb(255 255 255 / 80%); border-radius: 45% 55% 18% 18%; background: linear-gradient(145deg, rgb(255 255 255 / 80%), rgb(82 109 255 / 42%)); transform: rotate(32deg); }
+.ambient-sculpture--cluster .ambient-sculpture__ring--two { transform: rotateY(66deg) rotateZ(-25deg); }
+.ambient-sculpture--ribbon .ambient-sculpture__ring { inset: 10% 28%; border-radius: 50%; transform: rotateY(66deg) rotateZ(24deg); }
+.ambient-sculpture--ribbon .ambient-sculpture__ring--two { inset: 20% 12%; transform: rotateX(66deg) rotateZ(-30deg); }
+@keyframes ambient-ring { to { rotate: 360deg; } }
+@keyframes ambient-ring-reverse { to { rotate: -360deg; } }
+@keyframes ambient-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* Side arrows flank the cards; the native scrollbar is hidden, not removed from scrolling. */
+.carousel-arrow { position: absolute; z-index: 20; top: 50%; width: 2.5rem; height: 2.5rem; transform: translateY(-50%); border-color: rgb(23 28 42 / 18%); background: rgb(245 243 238 / 92%); color: var(--color-ink-navy); box-shadow: 0 5px 18px rgb(23 28 42 / 10%); backdrop-filter: blur(8px); }
+.carousel-arrow--left { left: 0.25rem; }
+.carousel-arrow--right { right: 0.25rem; }
+.carousel-arrow[aria-disabled="true"] { opacity: 0.38; }
+.carousel-track { scrollbar-width: none; -ms-overflow-style: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+
+@media (max-width: 639px) {
+  .hero-sculpture { top: -9%; right: -25%; width: 145%; height: 118%; }
+  .hero-sculpture__glass-orb { right: -4%; top: 26%; }
+  .hero-sculpture__lime-orb { left: -3%; bottom: 20%; }
+  .carousel-arrow { width: 2.25rem; height: 2.25rem; }
+  .carousel-track { padding-inline: 2.75rem; scroll-padding-inline: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sculpture *, .hero-sculpture__foreground *, .ambient-sculpture * { animation: none !important; transition: none !important; }
+  .carousel-track { scroll-behavior: auto; }
 }

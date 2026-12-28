@@ -1,21 +1,12 @@
-// Placeholder: the full page is built in a later phase.
 import type { Metadata } from "next";
-import { Section } from "@/components/layout/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ExperienceHighlights } from "@/components/sections/ExperienceHighlights";
 
 export const metadata: Metadata = {
   title: "Experience — KHA.",
+  description:
+    "Professional and organizational experience of Khalilullah Nuraini.",
 };
 
 export default function ExperiencePage() {
-  return (
-    <Section aria-labelledby="page-title">
-      <SectionHeading
-        as="h1"
-        id="page-title"
-        title="Experience"
-        description="This page is coming soon."
-      />
-    </Section>
-  );
+  return <ExperienceHighlights headingAs="h1" />;
 }
