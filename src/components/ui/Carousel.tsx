@@ -39,6 +39,7 @@ export function Carousel({ label, heading, children }: CarouselProps) {
   const [edges, setEdges] = useState({ start: true, end: true });
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(false);
 
   const updateEdges = () => {
     const track = trackRef.current;
@@ -65,7 +66,7 @@ export function Carousel({ label, heading, children }: CarouselProps) {
     if (media.matches) return;
 
     const timer = window.setInterval(() => {
-      if (isHovered || hasFocus || document.hidden) return;
+      if (isHovered || hasFocus || isInteracting || document.hidden) return;
       const track = trackRef.current;
       if (!track) return;
 
@@ -87,7 +88,7 @@ export function Carousel({ label, heading, children }: CarouselProps) {
     }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [isHovered, hasFocus]);
+  }, [isHovered, hasFocus, isInteracting]);
 
   /** Distance from one card to the next, including the gap. */
   const step = () => {
@@ -114,10 +115,17 @@ export function Carousel({ label, heading, children }: CarouselProps) {
   };
 
   // Touch screens scroll natively. Only the mouse needs drag handling.
-  const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
-    const track = event.currentTarget;
-    drag.current.moved = false;
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
+const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
+  const track = event.currentTarget;
+  drag.current.moved = false;
+
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  setIsInteracting(true);
+
+  // Touch and pen use native scrolling.
+  // Mouse uses custom drag handling below.
+  if (event.pointerType !== "mouse") return;
     drag.current = {
       active: true,
       moved: false,
@@ -138,6 +146,7 @@ export function Carousel({ label, heading, children }: CarouselProps) {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       drag.current.active = false;
+      setIsInteracting(false);
       if (!drag.current.moved) return;
 
       // Settle on the nearest card, then turn snapping back on.
@@ -208,6 +217,8 @@ export function Carousel({ label, heading, children }: CarouselProps) {
           onScroll={updateEdges}
           onKeyDown={onKeyDown}
           onPointerDown={onPointerDown}
+          onPointerUp={() => setIsInteracting(false)}
+          onPointerCancel={() => setIsInteracting(false)}
           onClickCapture={onClickCapture}
           onDragStart={(event) => event.preventDefault()}
           className="carousel-track relative -mx-1 flex cursor-grab snap-x snap-mandatory scroll-px-12 gap-4 overflow-x-auto overscroll-x-contain px-12 py-3 select-none active:cursor-grabbing lg:gap-5"
