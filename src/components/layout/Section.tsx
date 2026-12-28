@@ -4,12 +4,13 @@ import { cn } from "@/lib/cn";
 
 const tones = {
   light: "surface-light",
+  white: "surface-light bg-pure-white",
   dark: "surface-dark",
 };
 
 const spacings = {
   default: "py-section",
-  compact: "py-8 md:py-12",
+  compact: "py-6 md:py-8",
 };
 
 type SectionProps = {

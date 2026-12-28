@@ -7,9 +7,9 @@ import { cn } from "@/lib/cn";
 
 const styles = {
   bar: {
-    list: "flex items-center gap-1 xl:gap-4",
+    list: "flex items-center gap-0.5 xl:gap-2",
     item: "",
-    link: "relative inline-flex min-h-11 items-center px-3 text-nav transition-colors motion-reduce:transition-none after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accessible-blue after:transition-transform motion-reduce:after:transition-none hover:after:scale-x-100",
+    link: "relative inline-flex min-h-11 items-center px-2 text-nav transition-colors motion-reduce:transition-none after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accessible-blue after:transition-transform motion-reduce:after:transition-none hover:after:scale-x-100",
     active: "font-semibold after:scale-x-100",
   },
   overlay: {
