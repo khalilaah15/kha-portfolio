@@ -84,7 +84,7 @@ export function Carousel({ label, heading, children }: CarouselProps) {
           track.scrollBy({ left: distance, behavior: "smooth" });
         }
       }
-    }, 4800);
+    }, 4200);
 
     return () => window.clearInterval(timer);
   }, [isHovered, hasFocus]);
@@ -178,47 +178,47 @@ export function Carousel({ label, heading, children }: CarouselProps) {
         }
       }}
     >
-      <div className="flex items-end justify-between gap-4">
-        <div className="min-w-0">{heading}</div>
-        <div className="flex shrink-0 gap-2">
-          {/* aria-disabled keeps keyboard focus on the button at either end */}
-          {([-1, 1] as const).map((direction) => {
-            const disabled = direction === -1 ? edges.start : edges.end;
-            return (
-              <button
-                key={direction}
-                type="button"
-                className={arrowButton}
-                aria-label={`${direction === -1 ? "Previous" : "Next"} ${label.toLowerCase()}`}
-                aria-disabled={disabled}
-                onClick={() => !disabled && move(direction)}
-              >
-                <span aria-hidden="true">{direction === -1 ? "←" : "→"}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <div className="min-w-0">{heading}</div>
 
-      {/* The small padding leaves room for focus rings and the card hover */}
-      <ul
-        ref={trackRef}
-        tabIndex={0}
-        aria-label={`${label} list, scroll sideways`}
-        aria-live="off"
-        onScroll={updateEdges}
-        onKeyDown={onKeyDown}
-        onPointerDown={onPointerDown}
-        onClickCapture={onClickCapture}
-        onDragStart={(event) => event.preventDefault()}
-        className="relative -mx-1 mt-5 flex cursor-grab snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 select-none active:cursor-grabbing lg:gap-5"
-      >
-        {Children.map(children, (child, index) => (
-          <li key={index} className="shrink-0 basis-[85%] snap-start md:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]">
-            <ScrollReveal delay={index * 70}>{child}</ScrollReveal>
-          </li>
-        ))}
-      </ul>
+      {/* Side controls sit outside the card track; the scrollbar is visually hidden. */}
+      <div className="relative mt-5">
+        <button
+          type="button"
+          className={`${arrowButton} carousel-arrow carousel-arrow--left`}
+          aria-label={`Previous ${label.toLowerCase()}`}
+          aria-disabled={edges.start}
+          onClick={() => !edges.start && move(-1)}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          className={`${arrowButton} carousel-arrow carousel-arrow--right`}
+          aria-label={`Next ${label.toLowerCase()}`}
+          aria-disabled={edges.end}
+          onClick={() => !edges.end && move(1)}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+        <ul
+          ref={trackRef}
+          tabIndex={0}
+          aria-label={`${label} list, scroll sideways`}
+          aria-live="off"
+          onScroll={updateEdges}
+          onKeyDown={onKeyDown}
+          onPointerDown={onPointerDown}
+          onClickCapture={onClickCapture}
+          onDragStart={(event) => event.preventDefault()}
+          className="carousel-track relative -mx-1 flex cursor-grab snap-x snap-mandatory scroll-px-12 gap-4 overflow-x-auto overscroll-x-contain px-12 py-3 select-none active:cursor-grabbing lg:gap-5"
+        >
+          {Children.map(children, (child, index) => (
+            <li key={index} className="shrink-0 basis-[85%] snap-start md:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]">
+              <ScrollReveal delay={index * 70}>{child}</ScrollReveal>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -1,13 +1,15 @@
 import { CvButton } from "@/components/layout/CvButton";
 import { Section } from "@/components/layout/Section";
 import { TextLink } from "@/components/ui/TextLink";
+import { AmbientSculpture } from "@/components/ui/AmbientSculpture";
 import { profile } from "@/content/profile";
 
 export function Contact() {
   return (
     <Section id="contact" tone="dark" aria-labelledby="contact-title">
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="relative isolate grid gap-8 lg:grid-cols-12">
+        <AmbientSculpture variant="orbit" className="-right-6 -top-10 h-56 w-56 opacity-35" />
+        <div className="relative z-10 lg:col-span-7">
           <p className="font-mono text-caption uppercase tracking-wider text-soft-lime">
             Contact
           </p>
@@ -19,7 +21,7 @@ export function Contact() {
           </h2>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="relative z-10 lg:col-span-5">
           <ul aria-label="Contact details">
             {profile.socials.map(({ label, href }) => (
               <li

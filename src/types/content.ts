@@ -65,4 +65,6 @@ export type Award = {
   scope?: string;
   issuer: string;
   year: number;
+  /** Competition cover or achievement documentation. */
+  image?: ImageAsset | null;
 };

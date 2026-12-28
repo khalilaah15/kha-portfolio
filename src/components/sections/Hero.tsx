@@ -6,20 +6,17 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Tag } from "@/components/ui/Tag";
 import { TextLink } from "@/components/ui/TextLink";
 import { profile } from "@/content/profile";
+import { HeroSculpture } from "@/components/sections/HeroSculpture";
 
 function HeroVisual() {
   const { portrait, location } = profile;
 
   return (
     <div className="relative mx-auto w-full max-w-64 md:max-w-72 lg:max-w-72 xl:max-w-80">
-      {/* Stand-in for the 3D object planned for Phase 3 */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-4 -right-3 size-36 rounded-[40%_60%_55%_45%] bg-linear-to-br from-electric-blue/70 to-electric-blue/10 sm:-right-6 sm:size-44"
-      />
+      <HeroSculpture />
 
       {portrait ? (
-        <div className="relative aspect-4/5 overflow-hidden rounded-card">
+        <div className="relative z-10 aspect-4/5 overflow-hidden rounded-card">
           <Image
             src={portrait.src}
             alt={portrait.alt}
@@ -32,13 +29,13 @@ function HeroVisual() {
       ) : (
         <ImagePlaceholder
           label="Portrait photo"
-          className="relative aspect-4/5"
+          className="relative z-10 aspect-4/5"
         />
       )}
 
       <span
         aria-hidden="true"
-        className="absolute top-6 -left-2 rounded-button bg-ink-navy px-3 py-2 font-mono text-caption text-soft-lime sm:-left-5"
+        className="absolute top-6 -left-3 z-20 rounded-button bg-ink-navy px-3 py-2 font-mono text-caption text-soft-lime shadow-lg"
       >
         {"</>"}
       </span>

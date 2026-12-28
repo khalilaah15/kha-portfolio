@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Section } from "@/components/layout/Section";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { AmbientSculpture } from "@/components/ui/AmbientSculpture";
 import { about } from "@/content/about";
 import { education } from "@/content/education";
 
@@ -52,9 +53,10 @@ export function About({ headingAs = "h2" }: AboutProps) {
           </ol>
         </div>
 
-        <div className="w-full max-w-64 lg:order-1 lg:col-span-4">
+        <div className="relative w-full max-w-64 lg:order-1 lg:col-span-4">
+          <AmbientSculpture variant="cluster" className="-left-8 -top-7 h-44 w-44 opacity-45" />
           {image ? (
-            <div className="relative aspect-4/5 overflow-hidden rounded-card">
+            <div className="relative z-10 aspect-4/5 overflow-hidden rounded-card">
               <Image
                 src={image.src}
                 alt={image.alt}
@@ -64,7 +66,7 @@ export function About({ headingAs = "h2" }: AboutProps) {
               />
             </div>
           ) : (
-            <ImagePlaceholder label="Casual photo" className="aspect-4/5" />
+            <ImagePlaceholder label="Casual photo" className="relative z-10 aspect-4/5" />
           )}
         </div>
       </div>
