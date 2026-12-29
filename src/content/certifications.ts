@@ -1,3 +1,4 @@
+
 import type { Certification } from "@/types/content";
 
 export const certifications: Certification[] = [
@@ -21,7 +22,7 @@ export const certifications: Certification[] = [
     year: 2023,
     credentialNumber: "ID/DOT/20231206/D0002_249",
     images: [{
-      src: "/images/certifications/skills-competency-kotlin.svg",
+      src: "/images/certifications/skills-competency-kotlin.webp",
       alt: "Kotlin Skills Competency Test certificate from DOT Indonesia",
     }],
   },
@@ -32,7 +33,7 @@ export const certifications: Certification[] = [
     year: 2023,
     credentialNumber: "No.1258/KUR/KL/TS-MLG/XII/2023",
     images: [{
-      src: "/images/certifications/mobile-kotlin-telkom.svg",
+      src: "/images/certifications/mobile-kotlin-telkom.webp",
       alt: "Mobile Application Kotlin certificate from Yayasan Pendidikan Telkom",
     }],
   },
@@ -63,7 +64,7 @@ export const certifications: Certification[] = [
     year: 2022,
     credentialNumber: "A2203311",
     images: [{
-      src: "/images/certifications/junior-graphic-training.svg",
+      src: "/images/certifications/Junior Design Graphic_Khalilullah Nuraini_page-0001.webp",
       alt: "Junior Graphic Designer training certificate",
     }],
   },
